@@ -1,28 +1,70 @@
 {
-  "name": "@mobeuv/react-native-user-agent",
-  "version": "2.0.0",
+  "author": "Mobeuv <app@mobeuv.com> (https://github.com/mobeuv)",
+  "bugs": {
+    "url": "https://github.com/mobeuv/react-native-user-agent/issues"
+  },
+  "codegenConfig": {
+    "android": {
+      "javaPackageName": "com.mobeuv.reactnativeuseragent"
+    },
+    "jsSrcsDir": "src",
+    "name": "ReactNativeUserAgentSpec",
+    "type": "modules"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "create-react-native-library": {
+    "languages": "kotlin-objc",
+    "type": "turbo-module",
+    "version": "0.65.0"
+  },
   "description": "Use to retrieve the UserAgent in React Native.",
-  "source": "./src/index.tsx",
-  "main": "./lib/commonjs/index.js",
-  "module": "./lib/module/index.js",
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@react-native/babel-preset": "^0.89.1",
+    "@react-native/eslint-config": "^0.89.1",
+    "@react-native/jest-preset": "^0.89.1",
+    "@react-native/typescript-config": "^0.89.1",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^19.3.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^29.7.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "react": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-builder-bob": "^0.44.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
   "exports": {
     ".": {
       "import": {
-        "types": "./lib/typescript/module/src/index.d.ts",
-        "default": "./lib/module/index.js"
+        "default": "./lib/module/index.js",
+        "types": "./lib/typescript/module/index.d.ts"
       },
+      "react-native": "./src/index.tsx",
       "require": {
-        "types": "./lib/typescript/commonjs/src/index.d.ts",
-        "default": "./lib/commonjs/index.js"
+        "default": "./lib/commonjs/index.js",
+        "types": "./lib/typescript/commonjs/index.d.ts"
       }
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
     "lib",
     "android",
     "ios",
-    "cpp",
     "*.podspec",
     "!ios/build",
     "!android/build",
@@ -35,121 +77,33 @@
     "!**/__mocks__",
     "!**/.*"
   ],
-  "scripts": {
-    "example": "yarn workspace @mobeuv/react-native-user-agent-example",
-    "test": "jest",
-    "typecheck": "tsc",
-    "lint": "eslint \"**/*.{js,ts,tsx}\"",
-    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
-    "prepare": "bob build",
-    "release": "release-it"
+  "homepage": "https://github.com/mobeuv/react-native-user-agent#readme",
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/__tests__/**"
+    ],
+    "modulePathIgnorePatterns": [
+      "<rootDir>/example/node_modules",
+      "<rootDir>/lib/"
+    ],
+    "preset": "@react-native/jest-preset"
   },
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "user-agent",
+    "turbomodule"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mobeuv/react-native-user-agent.git"
-  },
-  "author": "Mobeuv <app@mobeuv.com> (https://github.com/mobeuv)",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/mobeuv/react-native-user-agent/issues"
-  },
-  "homepage": "https://github.com/mobeuv/react-native-user-agent#readme",
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
-  },
-  "devDependencies": {
-    "@commitlint/config-conventional": "^17.0.2",
-    "@evilmartians/lefthook": "^1.5.0",
-    "@react-native/eslint-config": "^0.73.1",
-    "@release-it/conventional-changelog": "^5.0.0",
-    "@types/jest": "^29.5.5",
-    "@types/react": "^18.2.44",
-    "commitlint": "^17.0.2",
-    "del-cli": "^5.1.0",
-    "eslint": "^8.51.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-prettier": "^5.0.1",
-    "jest": "^29.7.0",
-    "prettier": "^3.0.3",
-    "react": "18.2.0",
-    "react-native": "0.74.5",
-    "react-native-builder-bob": "^0.29.0",
-    "release-it": "^17.6.0",
-    "turbo": "^1.10.7",
-    "typescript": "^5.2.2"
-  },
-  "resolutions": {
-    "@types/react": "^18.2.44"
-  },
+  "main": "lib/commonjs/index.js",
+  "module": "lib/module/index.js",
+  "name": "@mobeuv/react-native-user-agent",
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": ">=0.76"
   },
-  "workspaces": [
-    "example"
-  ],
-  "packageManager": "yarn@3.6.1",
-  "jest": {
-    "preset": "react-native",
-    "modulePathIgnorePatterns": [
-      "<rootDir>/example/node_modules",
-      "<rootDir>/lib/"
-    ]
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "release-it": {
-    "git": {
-      "commitMessage": "chore: release ${version}",
-      "tagName": "v${version}"
-    },
-    "npm": {
-      "publish": true
-    },
-    "publishConfig": {
-      "access": "public"
-    },
-    "github": {
-      "release": true
-    },
-    "plugins": {
-      "@release-it/conventional-changelog": {
-        "preset": "angular"
-      }
-    }
-  },
-  "eslintConfig": {
-    "root": true,
-    "extends": [
-      "@react-native",
-      "prettier"
-    ],
-    "rules": {
-      "react/react-in-jsx-scope": "off",
-      "prettier/prettier": [
-        "error",
-        {
-          "quoteProps": "consistent",
-          "singleQuote": true,
-          "tabWidth": 2,
-          "trailingComma": "es5",
-          "useTabs": false
-        }
-      ]
-    }
-  },
-  "eslintIgnore": [
-    "node_modules/",
-    "lib/"
-  ],
   "prettier": {
     "quoteProps": "consistent",
     "singleQuote": true,
@@ -157,9 +111,14 @@
     "trailingComma": "es5",
     "useTabs": false
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "react-native": "src/index",
   "react-native-builder-bob": {
-    "source": "src",
     "output": "lib",
+    "source": "src",
     "targets": [
       [
         "commonjs",
@@ -176,15 +135,29 @@
       [
         "typescript",
         {
-          "project": "tsconfig.build.json",
-          "esm": true
+          "project": "tsconfig.build.json"
         }
       ]
     ]
   },
-  "create-react-native-library": {
-    "type": "module-legacy",
-    "languages": "kotlin-swift",
-    "version": "0.40.0"
-  }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mobeuv/react-native-user-agent.git"
+  },
+  "scripts": {
+    "bootstrap": "npm install",
+    "example": "npm --workspace=example run",
+    "lint": "eslint .",
+    "prepack": "bob build",
+    "prepare": "lefthook install || true",
+    "smoke": "bash scripts/smoke-test.sh",
+    "test": "jest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p example/tsconfig.json"
+  },
+  "source": "src/index.tsx",
+  "types": "lib/typescript/commonjs/index.d.ts",
+  "version": "2.0.0",
+  "workspaces": [
+    "example"
+  ]
 }

@@ -1,41 +1,39 @@
 package com.mobeuv.reactnativeuseragent
 
-import android.content.pm.PackageManager
-import com.facebook.react.bridge.ReactApplicationContext
-import com.facebook.react.bridge.ReactContextBaseJavaModule
-import com.facebook.react.bridge.ReactMethod
-import com.facebook.react.bridge.Promise
 import android.os.Build
 import android.webkit.WebSettings
+import com.facebook.react.bridge.Promise
+import com.facebook.react.bridge.ReactApplicationContext
 
 class ReactNativeUserAgentModule(reactContext: ReactApplicationContext) :
-  ReactContextBaseJavaModule(reactContext) {
-
-  override fun getName(): String {
-    return NAME
-  }
+  NativeReactNativeUserAgentSpec(reactContext) {
 
   private fun getAppNameAndVersion(): String {
     return try {
-      val packageInfo = reactApplicationContext.packageManager.getPackageInfo(reactApplicationContext.packageName, 0)
-      val appName = reactApplicationContext.applicationInfo.loadLabel(reactApplicationContext.packageManager).toString()
+      val packageManager = reactApplicationContext.packageManager
+      val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        packageManager.getPackageInfo(
+          reactApplicationContext.packageName,
+          PackageManager.PackageInfoFlags.of(0)
+        )
+      } else {
+        @Suppress("DEPRECATION")
+        packageManager.getPackageInfo(reactApplicationContext.packageName, 0)
+      }
+      val appName =
+        reactApplicationContext.applicationInfo.loadLabel(packageManager).toString()
       val version = packageInfo.versionName
       "$appName/$version"
-    } catch (e: PackageManager.NameNotFoundException) {
+    } catch (e: Exception) {
       "UnknownApp/0.0"
     }
   }
 
-  @ReactMethod
-  fun getUserAgent(promise: Promise) {
+  override fun getUserAgent(promise: Promise) {
     try {
-      val userAgent: String? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-        try {
-          WebSettings.getDefaultUserAgent(reactApplicationContext)
-        } catch (e: Exception) {
-          null
-        }
-      } else {
+      val userAgent: String? = try {
+        WebSettings.getDefaultUserAgent(reactApplicationContext)
+      } catch (e: Exception) {
         null
       }
 
@@ -58,11 +56,13 @@ class ReactNativeUserAgentModule(reactContext: ReactApplicationContext) :
 
       promise.resolve(finalUserAgent)
     } catch (e: Exception) {
-      promise.reject("Error", e.message)
+      // Never reject because a platform API is missing (e.g. no WebView
+      // provider on the device): resolve with the best string we have.
+      promise.resolve(getAppNameAndVersion())
     }
   }
 
   companion object {
-    const val NAME = "ReactNativeUserAgent"
+    const val NAME = NativeReactNativeUserAgentSpec.NAME
   }
 }

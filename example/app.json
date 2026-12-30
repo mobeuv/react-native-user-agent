@@ -1,38 +1,23 @@
 {
-  "name": "ReactNativeUserAgentExample",
-  "displayName": "ReactNativeUserAgentExample",
-  "components": [
-    {
-      "appKey": "ReactNativeUserAgentExample",
-      "displayName": "ReactNativeUserAgentExample"
-    }
-  ],
-  "resources": {
-    "android": [
-      "dist/res",
-      "dist/main.android.jsbundle"
+  "expo": {
+    "name": "example",
+    "slug": "example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "example",
+    "assetBundlePatterns": [
+      "**/*"
     ],
-    "ios": [
-      "dist/assets",
-      "dist/main.ios.jsbundle"
-    ],
-    "macos": [
-      "dist/assets",
-      "dist/main.macos.jsbundle"
-    ],
-    "visionos": [
-      "dist/assets",
-      "dist/main.visionos.jsbundle"
-    ],
-    "windows": [
-      "dist/assets",
-      "dist/main.windows.bundle"
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mobeuv.reactnativeuseragent.example"
+    },
+    "android": {
+      "package": "com.mobeuv.reactnativeuseragent.example"
+    },
+    "plugins": [
+      "expo-dev-client"
     ]
-  },
-  "android": {
-    "package": "mobeuv.reactnativeuseragent.example"
-  },
-  "ios": {
-    "bundleIdentifier": "mobeuv.reactnativeuseragent.example"
   }
 }

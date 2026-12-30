@@ -6,64 +6,70 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-This project is a monorepo managed using [Yarn workspaces](https://yarnpkg.com/features/workspaces). It contains the following packages:
+This project is a monorepo managed using [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces). It contains the following packages:
 
 - The library package in the root directory.
-- An example app in the `example/` directory.
+- An Expo example app in the `example/` directory.
 
-To get started with the project, run `yarn` in the root directory to install the required dependencies for each package:
+To get started with the project, run `npm install` in the root directory to install the required dependencies for each package:
 
 ```sh
-yarn
+npm install
 ```
 
-> Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development.
+The [example app](/example/) demonstrates usage of the library. Because the library contains native code, the example runs as an Expo development build — it does not run in Expo Go.
 
-The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
+It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require regenerating the native projects and rebuilding:
 
-It is configured to use the local version of the library, so any changes you make to the library's source code will be reflected in the example app. Changes to the library's JavaScript code will be reflected in the example app without a rebuild, but native code changes will require a rebuild of the example app.
+```sh
+npm run example prebuild
+```
 
-If you want to use Android Studio or XCode to edit the native code, you can open the `example/android` or `example/ios` directories respectively in those editors. To edit the Objective-C or Swift files, open `example/ios/ReactNativeUserAgentExample.xcworkspace` in XCode and find the source files at `Pods > Development Pods > @mobeuv/react-native-user-agent`.
-
-To edit the Java or Kotlin files, open `example/android` in Android studio and find the source files at `react-native-user-agent` under `Android`.
+The generated `example/android` and `example/ios` directories are not committed. If you want to use Android Studio or Xcode to edit the native code, generate them with the command above and open them in those editors.
 
 You can use various commands from the root directory to work with the project.
 
 To start the packager:
 
 ```sh
-yarn example start
+npm run example start
 ```
 
 To run the example app on Android:
 
 ```sh
-yarn example android
+npm run example android
 ```
 
 To run the example app on iOS:
 
 ```sh
-yarn example ios
+npm run example ios
 ```
 
 Make sure your code passes TypeScript and ESLint. Run the following to verify:
 
 ```sh
-yarn typecheck
-yarn lint
+npm run typecheck
+npm run lint
 ```
 
 To fix formatting errors, run the following:
 
 ```sh
-yarn lint --fix
+npx eslint . --fix
 ```
 
 Remember to add tests for your change if possible. Run the unit tests by:
 
 ```sh
-yarn test
+npm test
+```
+
+To verify the packed npm tarball installs and bundles in both a bare React Native CLI app and an Expo app:
+
+```sh
+npm run smoke
 ```
 
 ### Commit message convention
@@ -89,25 +95,20 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
-
-To publish new versions, run the following:
-
-```sh
-yarn release
-```
+Releases are published from GitHub Actions using npm Trusted Publishing (OIDC, no stored token): **Actions > Release > Run workflow**, choosing the version bump (`patch`, `minor`, `major`, or `current` to retry publishing the version already in `package.json`).
 
 ### Scripts
 
 The `package.json` file contains various scripts for common tasks:
 
-- `yarn`: setup project by installing dependencies.
-- `yarn typecheck`: type-check files with TypeScript.
-- `yarn lint`: lint files with ESLint.
-- `yarn test`: run unit tests with Jest.
-- `yarn example start`: start the Metro server for the example app.
-- `yarn example android`: run the example app on Android.
-- `yarn example ios`: run the example app on iOS.
+- `npm install`: setup project by installing dependencies.
+- `npm run typecheck`: type-check files with TypeScript.
+- `npm run lint`: lint files with ESLint.
+- `npm test`: run unit tests with Jest.
+- `npm run smoke`: install the packed tarball in bare and Expo apps and bundle both.
+- `npm run example start`: start the Metro server for the example app.
+- `npm run example android`: run the example app on Android.
+- `npm run example ios`: run the example app on iOS.
 
 ### Sending a pull request
 
