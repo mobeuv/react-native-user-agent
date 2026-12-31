@@ -83,9 +83,13 @@ If `WebSettings.getDefaultUserAgent` is unavailable or an error occurs, we will 
 
 If the native module is not linked (for example, running in Expo Go, or the app was not rebuilt after installing), importing the package throws an error explaining what to check.
 
+## Privacy
+
+This library does not track users, collect data, or send anything off the device — it only builds a User-Agent string locally and returns it to your app. On iOS it ships a privacy manifest (`ios/PrivacyInfo.xcprivacy`, bundled via the podspec) declaring no tracking, no collected data types, and no required-reason API usage, so it shows up correctly in your app's privacy report.
+
 ## Contributing
 
-Need a custom User-Agent? Create a PR adding this method for Kotlin and Objective-C++. Just make sure that the methods used do not require a privacy manifest; if they do, you'll need to add the privacy manifest in the PR.
+Need a custom User-Agent? Create a PR adding this method for Kotlin and Objective-C++. If the methods used require a privacy manifest declaration, update `ios/PrivacyInfo.xcprivacy` in the same PR.
 
 See the [contributing guide](CONTRIBUTING.md) to learn how to contribute to the repository and the development workflow.
 
