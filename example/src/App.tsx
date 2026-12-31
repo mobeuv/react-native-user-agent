@@ -1,17 +1,23 @@
-import { useState, useEffect } from 'react';
+import * as React from 'react';
 import { StyleSheet, View, Text } from 'react-native';
 import { getUserAgent } from '@mobeuv/react-native-user-agent';
 
 export default function App() {
-  const [result, setResult] = useState<string | undefined>();
+  const [result, setResult] = React.useState<string | undefined>();
+  const [error, setError] = React.useState<string | undefined>();
 
-  useEffect(() => {
-    getUserAgent().then(setResult);
+  React.useEffect(() => {
+    getUserAgent()
+      .then(setResult)
+      .catch((e: unknown) => {
+        setError(e instanceof Error ? e.message : String(e));
+      });
   }, []);
 
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Text>User-Agent: {result ?? '…'}</Text>
+      {error != null && <Text>Error: {error}</Text>}
     </View>
   );
 }
@@ -21,10 +27,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  box: {
-    width: 60,
-    height: 60,
-    marginVertical: 20,
+    padding: 24,
   },
 });

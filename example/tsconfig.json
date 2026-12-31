@@ -1,0 +1,11 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@mobeuv/react-native-user-agent": ["../src/index.tsx"]
+    }
+  },
+  "include": ["src", "index.js", "babel.config.js", "metro.config.js"]
+}

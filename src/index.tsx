@@ -1,21 +1,4 @@
-import { NativeModules, Platform } from 'react-native';
-
-const LINKING_ERROR =
-  `The package '@mobeuv/react-native-user-agent' doesn't seem to be linked. Make sure: \n\n` +
-  Platform.select({ ios: "- You have run 'pod install'\n", default: '' }) +
-  '- You rebuilt the app after installing the package\n' +
-  '- You are not using Expo Go\n';
-
-const ReactNativeUserAgent = NativeModules.ReactNativeUserAgent
-  ? NativeModules.ReactNativeUserAgent
-  : new Proxy(
-      {},
-      {
-        get() {
-          throw new Error(LINKING_ERROR);
-        },
-      }
-    );
+import ReactNativeUserAgent from './NativeReactNativeUserAgent';
 
 export function getUserAgent(): Promise<string> {
   return ReactNativeUserAgent.getUserAgent();
