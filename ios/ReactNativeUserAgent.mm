@@ -1,6 +1,8 @@
 #import "ReactNativeUserAgent.h"
 
 #import <UIKit/UIKit.h>
+#include <memory>
+#include <stdlib.h>
 #include <sys/sysctl.h>
 
 @implementation ReactNativeUserAgent

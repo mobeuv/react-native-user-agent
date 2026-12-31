@@ -1,5 +1,6 @@
 package com.mobeuv.reactnativeuseragent
 
+import android.content.pm.PackageManager
 import android.os.Build
 import android.webkit.WebSettings
 import com.facebook.react.bridge.Promise
