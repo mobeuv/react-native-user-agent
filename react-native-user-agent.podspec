@@ -15,5 +15,9 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/**/*.{h,m,mm}"
 
+  s.resource_bundles = {
+    "react-native-user-agent_privacy" => ["ios/PrivacyInfo.xcprivacy"]
+  }
+
   install_modules_dependencies(s)
 end
